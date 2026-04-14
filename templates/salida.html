@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta</title>
+</head>
+<body>
+    <h1>Datos de la encuesta</h1>
+    <p><strong>Nombre:</strong> {{ nombre }}</p>
+    <p><strong>Lenguajes de programación seleccionados:</strong></p>
+    {%if lenguajes%}
+    <ul>
+        {% for lenguaje in lenguajes %}
+            <li>{{ lenguaje }}</li>
+        {% endfor %}
+    </ul>
+    {%else%}
+    <p>No se han registrado los lenguajes de programación.</p>
+    {%endif%}
+    <a href="{{url_for('index')}}">Volver a la encuesta</a>
+</body>
+</html>
